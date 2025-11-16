@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  geocoder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: geocoding_moscow
+    volumes:
+      # Монтируем данные, чтобы они были доступны в контейнере
+      - ./data:/app/data:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    # Открываем порт для API
+    ports:
+      - "8000:8000"
+    # Рабочая директория
+    working_dir: /app
+    # Команда по умолчанию: запуск API сервера
+    command: ["python", "api.py"]
+    # Для интерактивного режима раскомментируйте:
+    # stdin_open: true
+    # tty: true
+    # command: ["python", "main.py", "--interactive"]
+    # Для запуска с конкретным адресом:
+    # command: ["python", "main.py", "--address", "Москва, Арбат, 1", "--algorithm", "advanced"]
+
